@@ -31,23 +31,23 @@ const stats = [
 <meta property="og:image" content={new URL(base+'/portfolio/'+photos[0][0], Astro.site).href} />
 <style is:global>
 *{box-sizing:border-box}
-:root{--paper:#f6f3eb;--ink:#291f1b;--wine:#661f30;--line:#291f1b35;--pad:6vw;scroll-behavior:smooth}
+:root{--paper:#f8f8f6;--ink:#161616;--accent:#181818;--line:#16161635;--pad:6vw;scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px Arial,sans-serif}
 a,button{color:inherit;text-decoration:none}
 button{cursor:pointer;background:none;border:0;padding:0;font:inherit}
-a:hover{color:var(--wine);text-decoration:underline;text-underline-offset:6px}
+a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:6px}
 header,nav,.book,.explore,.controls,.client,footer div,dialog div{display:flex;align-items:center;justify-content:space-between}
 header,small,.explore,.count,footer div{font:500 clamp(10px,.84vw,14px) Arial,sans-serif;text-transform:uppercase;letter-spacing:.16em}
 header{padding:0 var(--pad);height:84px;border-bottom:1px solid var(--line)}
 .mark{font:38px Georgia,serif;letter-spacing:-.18em;padding-right:8px;text-decoration:none!important}
-i,.mark{color:var(--wine)}
+i,.mark{color:var(--accent)}
 nav{gap:4vw}
-.book,.explore{gap:14px;border-bottom:1px solid;padding:6px 0;color:var(--wine);text-decoration:none!important}
+.book,.explore{gap:14px;border-bottom:1px solid;padding:6px 0;color:var(--accent);text-decoration:none!important}
 b{font:21px Arial;transition:transform .3s}
 a:hover b{transform:translateY(3px)}
 .hero{display:grid;grid-template-columns:48% 52%;min-height:clamp(620px,calc(100svh - 84px),73vw)}
 .intro{align-self:center;padding:5vw 0 5vw var(--pad)}
-small{display:block;color:var(--wine)}
+small{display:block;color:var(--accent)}
 h1,h2,.client{font:normal 12vw/.84 'Times New Roman',serif;letter-spacing:-.065em;margin:0}
 h1{margin:3vw 0 2.6vw -.045em}
 h1 i{display:block;margin-left:.34em}
@@ -57,7 +57,7 @@ h1 i{display:block;margin-left:.34em}
 .feature,.feature img{position:absolute;inset:0;width:100%;height:100%;cursor:zoom-in}
 .feature img{object-fit:cover;object-position:center 6%;opacity:0;transition:opacity 1s,transform 1s;transform:translateX(3%) scale(1.06)}
 .feature .active{opacity:1;transform:none}
-.controls{position:absolute;bottom:0;left:0;width:100%;padding:50px 3vw 16px;color:white;background:linear-gradient(transparent,#120d0bd9);font-size:12px;gap:10px;pointer-events:none}
+.controls{position:absolute;bottom:0;left:0;width:100%;padding:50px 3vw 16px;color:white;background:linear-gradient(transparent,#111111bd);font-size:12px;gap:10px;pointer-events:none}
 .controls button,dialog button{font-size:26px;width:44px;height:44px;pointer-events:auto}
 #play{font-size:16px}
 .track{flex:1;background:#ffffff60;height:1px}
@@ -70,17 +70,17 @@ h2{font-size:clamp(48px,6.6vw,140px);margin:24px 0 4vw;line-height:1}
 .grid img,#profile img{width:100%;height:100%;object-fit:cover;object-position:center 24%;display:block;transition:transform .7s}
 .grid img{position:absolute;inset:0}
 .grid button:hover img{transform:scale(1.04)}
-#work,footer{background:#421723;color:var(--paper)}
-#work :is(i,small),footer small{color:#e5c8ab}
+#work,footer{background:#161616;color:var(--paper)}
+#work :is(i,small),footer small{color:#d4d4d0}
 .client{border-top:1px solid #ffffff42;padding:2vw 0;font-size:clamp(32px,4vw,96px);letter-spacing:-.04em;line-height:1.1}
 #profile{display:grid;grid-template-columns:40% 1fr;align-items:center;gap:8vw}
 #profile p{line-height:1.65;max-width:48ch}
 dl{display:grid;grid-template-columns:1fr 1fr;column-gap:3vw;margin-top:3vw}
 dl div{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:18px 0;font-size:14px}
-dd{margin:0;color:var(--wine)}
+dd{margin:0;color:var(--accent)}
 footer h2{font-size:6vw}
 footer a:hover{color:white}
-dialog{background:#171411;color:white;border:none;padding:0;width:100%;height:100dvh;max-width:none;max-height:none}
+dialog{background:#111;color:white;border:none;padding:0;width:100%;height:100dvh;max-width:none;max-height:none}
 dialog[open]{display:grid;place-items:center;grid-template-rows:52px 1fr 58px}
 dialog img{height:calc(100dvh - 110px);width:100%;object-fit:contain}
 dialog div{gap:32px}
@@ -117,13 +117,38 @@ footer h2{font-size:7.1vw}
 .feature img:nth-child(2){object-position:50% 13%}
 #profile img{aspect-ratio:4/5;height:auto}
 @media(min-width:761px){.hero{min-height:clamp(620px,calc(100svh - 84px),73vw);height:max(52vw,620px, min(calc(100svh - 84px),73vw))}}
+
+#play:before{content:"";display:inline-block;width:6px;height:14px;border-inline:3px solid currentColor}
+#play.paused:before{width:0;height:0;border:8px solid transparent;border-left:13px solid currentColor;border-right:0}
+svg{vertical-align:middle}
+#editorial{display:grid;grid-template-columns:40% 1fr;gap:0 6vw;align-items:center;background:#efeee9}
+.storyCover{grid-area:1/1/3/2}
+.storyTitle{grid-area:1/2;text-align:center;padding-block:2vw}
+.storyTitle h2{font-size:7.6vw;line-height:.88;margin:2vw 0}
+.storyTitle i{display:block}
+.storyTitle p{font:italic clamp(17px,1.6vw,30px) Georgia,serif}
+.storyDetail{align-self:end;grid-area:2/2}
+.credit{grid-column:1/-1;text-align:right;margin-top:18px;font-size:10px}
+#editorial img{display:block;width:100%;height:auto}
+#editorial button{cursor:zoom-in}
+@media(max-width:760px){
+header{letter-spacing:0;padding:0 4vw}
+nav{gap:2.6vw}
+.book b{font-size:14px}
+#editorial{display:flex;flex-direction:column;gap:18px}
+.storyTitle h2{font-size:16vw;margin:22px 0}
+.storyCover{width:80%;align-self:flex-start}
+.storyDetail{width:92%}
+.credit{margin:0;font-size:9px;letter-spacing:.1em}
+}
+@media(max-width:365px){nav a[href="#work"]{display:none}}
 </style>
 </head>
 <body id="top">
 <header>
   <a class="mark" href="#top" aria-label="Milan Güler home">M<i>G</i></a>
-  <nav><a href="#portfolio">Portfolio</a><a href="#work">Work</a><a href="#profile">Profile</a></nav>
-  <a class="book" href="#contact">Bookings <b>↗</b></a>
+  <nav><a href="#portfolio">Portfolio</a><a href="#editorial">Editorial</a><a href="#work">Work</a><a href="#profile">Profile</a></nav>
+  <a class="book" href="#contact">Bookings <b><svg aria-hidden="true" viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 17 17 3M4 3h13v13"/></svg></b></a>
 </header>
 <main>
 <section class="hero">
@@ -151,21 +176,31 @@ footer h2{font-size:7.1vw}
   {photos.map(([file,alt],i)=><button data-index={i} aria-label={'Enlarge '+alt}><img loading="lazy" alt={alt} src={base+'/portfolio/'+file}/></button>)}
   </div>
 </section>
+<section id="editorial" aria-labelledby="story-title">
+  <div class="storyTitle">
+    <small>02 / Editorial</small>
+    <h2 id="story-title">Sunday <i>Morning</i></h2>
+    <p>Denim, soft light &amp; quiet moments.</p>
+  </div>
+  <button class="storyCover" aria-label="Enlarge denim jacket photograph"><img src={base+'/portfolio/denim-jacket.webp'} width="852" height="1533" loading="lazy" alt="Milan reaching for a denim jacket in soft window light"/></button>
+  <button class="storyDetail" aria-label="Enlarge knitwear detail"><img src={base+'/portfolio/sunlight.webp'} width="1448" height="1086" loading="lazy" alt="Grey knit and denim against sunlit sheets"/></button>
+  <small class="credit">Personal concept · AI-assisted imagery</small>
+</section>
 <section id="work">
-  <small>02 / Work</small><h2>Selected <i>clients</i></h2>
+  <small>03 / Work</small><h2>Selected <i>clients</i></h2>
   {clients.map(([brand,project])=><div class="client"><span>{brand}</span><small>{project}</small></div>)}
 </section>
 <section id="profile">
   <img loading="lazy" src={base+'/portfolio/headshot.webp'} alt="Milan Güler headshot"/>
-  <div><small>03 / Profile</small><h2>About <i>Milan</i></h2>
+  <div><small>04 / Profile</small><h2>About <i>Milan</i></h2>
   <p>I’m a commercial and lifestyle model based in Bern, Switzerland. I work across fashion, beauty and everyday lifestyle photography.</p>
   <dl>{stats.map(([name,value])=><div><dt>{name}</dt><dd>{value}</dd></div>)}</dl></div>
 </section>
 </main>
 <footer id="contact">
-  <small>04 / Bookings &amp; inquiries</small>
-  <h2><a href="mailto:milan.guler@outlook.com">milan.guler@outlook.com ↗</a></h2>
-  <div><a href="tel:+41789159600">+41 78 915 96 00</a><a href="https://www.instagram.com/itsmmilan/">Instagram ↗</a><a href="#top">Top ↑</a></div>
+  <small>05 / Bookings &amp; inquiries</small>
+  <h2><a href="mailto:milan.guler@outlook.com">milan.guler@outlook.com <svg aria-hidden="true" viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 17 17 3M4 3h13v13"/></svg></a></h2>
+  <div><a href="tel:+41789159600">+41 78 915 96 00</a><a href="https://www.instagram.com/itsmmilan/">Instagram <svg aria-hidden="true" viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 17 17 3M4 3h13v13"/></svg></a><a href="#top">Top ↑</a></div>
 </footer>
 <dialog aria-label="Full size photograph">
   <button id="close" aria-label="Close">×</button>
@@ -182,7 +217,8 @@ let index = 0, timer, visible = true;
 let running = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 function schedule(){
   clearInterval(timer);
-  play.textContent = running ? 'Ⅱ' : '▶';
+  play.textContent = '';
+  play.classList.toggle('paused',!running);
   play.setAttribute('aria-label', running ? 'Pause slideshow' : 'Play slideshow');
   if(running && visible && !modal.open && !document.hidden)
     timer = setInterval(()=>show(index+1), 5000);
@@ -205,13 +241,30 @@ function openPhoto(i){
   show(i);
   schedule();
 }
-function move(step){show(index+step); schedule()}
+const story = [...document.querySelectorAll('#editorial button img')];
+let storyIndex = null;
+function showStory(i){
+  storyIndex = (i + story.length) % story.length;
+  full.src = story[storyIndex].src;
+  full.alt = story[storyIndex].alt;
+  modal.querySelector('.count').textContent = '0'+(storyIndex+1)+' / 02';
+}
+story.forEach((img,i)=>img.parentElement.onclick=()=>{
+  modal.showModal();
+  showStory(i);
+  schedule();
+});
+function move(step){
+  if(modal.open && storyIndex!==null) showStory(storyIndex+step);
+  else show(index+step);
+  schedule();
+}
 document.querySelector('.feature').onclick=()=>openPhoto(index);
 document.querySelectorAll('[data-index]').forEach(btn=>btn.onclick=()=>openPhoto(+btn.dataset.index));
 document.querySelectorAll('[data-step]').forEach(btn=>btn.onclick=()=>move(+btn.dataset.step));
 play.onclick=()=>{running=!running; schedule()};
 document.querySelector('#close').onclick=()=>modal.close();
-modal.onclose=schedule;
+modal.onclose=()=>{storyIndex=null; schedule()};
 document.addEventListener('visibilitychange',schedule);
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting; schedule()}).observe(stage);
 for(const area of [stage,modal]){
