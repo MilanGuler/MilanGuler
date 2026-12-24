@@ -1,16 +1,15 @@
 ---
-const base = import.meta.env.BASE_URL;
-
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const photos = [
-  `${base}/images/Erstes.PNG`,
-  `${base}/images/Zweitens.PNG`,
-  `${base}/images/Drittens.jpg`,
-  `${base}/images/Viertens.PNG`,
-  `${base}/images/Funf.PNG`,
-  `${base}/images/Sechs.PNG`,
-  `${base}/images/Sieben.jpg`,
+  ['Viertens.PNG','Brown suede jacket against a warm studio backdrop'],
+  ['Zweitens.PNG','Monochrome portrait in an open shirt'],
+  ['Sieben.jpg','Seated portrait in a grey knit'],
+  ['Erstes.PNG','Full-length studio portrait in denim'],
+  ['Sechs.PNG','Black and white portrait in a white tee'],
+  ['Funf.PNG','Grey jacket and tie'],
+  ['Drittens.jpg','Close-up in a black tank top'],
 ];
-
+const clients = [['New Balance','Model'],['Sephora','Beauty campaign'],['PKZ','Fashion campaign'],['BOSS','Fashion campaign']];
 const stats = [
   ["Height", "172 cm"],
   ["Clothing", "M"],
@@ -21,465 +20,213 @@ const stats = [
   ["Hair", "Brown"],
   ["Eyes", "Dark brown"],
 ];
----
 
+---
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Milan Güler | Model Portfolio</title>
-<meta
-  name="description"
-  content="Milan Güler is a Commercial & Lifestyle Model based in Bern, Switzerland. Available for fashion, beauty and advertising campaigns."
-/>
-
-<meta
-  name="keywords"
-  content="Milan Güler, Male Model Switzerland, Commercial Model Switzerland, Lifestyle Model Switzerland, Fashion Model Bern, Model Switzerland"
-/>
-
-<meta name="author" content="Milan Güler" />
-
-<meta property="og:title" content="Milan Güler | Model Portfolio" />
-
-<meta
-  property="og:description"
-  content="Commercial & Lifestyle Model based in Switzerland."
-/>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Milan Güler — Commercial & Lifestyle Model, Bern</title>
+<meta name="description" content="Milan Güler, commercial and lifestyle model based in Bern, Switzerland. Explore portraits, selected clients, measurements and booking details." />
+<meta property="og:image" content={new URL(base+'/images/'+photos[0][0], Astro.site).href} />
+<style is:global>
+*{box-sizing:border-box}
+:root{--paper:#f6f3eb;--ink:#291f1b;--wine:#661f30;--line:#291f1b35;--pad:6vw;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px Arial,sans-serif}
+a,button{color:inherit;text-decoration:none}
+button{cursor:pointer;background:none;border:0;padding:0;font:inherit}
+a:hover{color:var(--wine);text-decoration:underline;text-underline-offset:6px}
+header,nav,.book,.explore,.controls,.client,footer div,dialog div{display:flex;align-items:center;justify-content:space-between}
+header,small,.explore,.count,footer div{font:500 clamp(10px,.84vw,14px) Arial,sans-serif;text-transform:uppercase;letter-spacing:.16em}
+header{padding:0 var(--pad);height:84px;border-bottom:1px solid var(--line)}
+.mark{font:38px Georgia,serif;letter-spacing:-.18em;padding-right:8px;text-decoration:none!important}
+i,.mark{color:var(--wine)}
+nav{gap:4vw}
+.book,.explore{gap:14px;border-bottom:1px solid;padding:6px 0;color:var(--wine);text-decoration:none!important}
+b{font:21px Arial;transition:transform .3s}
+a:hover b{transform:translateY(3px)}
+.hero{display:grid;grid-template-columns:48% 52%;min-height:clamp(620px,calc(100svh - 84px),73vw)}
+.intro{align-self:center;padding:5vw 0 5vw var(--pad)}
+small{display:block;color:var(--wine)}
+h1,h2,.client{font:normal 12vw/.84 'Times New Roman',serif;letter-spacing:-.065em;margin:0}
+h1{margin:3vw 0 2.6vw -.045em}
+h1 i{display:block;margin-left:.34em}
+.intro p{font:italic clamp(20px,1.8vw,32px) Georgia,serif;margin:0}
+.explore{width:max-content;margin-top:5vw;gap:32px}
+.stage,.feature{position:relative;overflow:hidden}
+.feature,.feature img{position:absolute;inset:0;width:100%;height:100%;cursor:zoom-in}
+.feature img{object-fit:cover;object-position:center 6%;opacity:0;transition:opacity 1s,transform 1s;transform:translateX(3%) scale(1.06)}
+.feature .active{opacity:1;transform:none}
+.controls{position:absolute;bottom:0;left:0;width:100%;padding:50px 3vw 16px;color:white;background:linear-gradient(transparent,#120d0bd9);font-size:12px;gap:10px;pointer-events:none}
+.controls button,dialog button{font-size:26px;width:44px;height:44px;pointer-events:auto}
+#play{font-size:16px}
+.track{flex:1;background:#ffffff60;height:1px}
+.track span{display:block;background:white;height:2px;width:calc(100% / 7);transition:width .6s}
+section[id],footer{padding:7vw var(--pad);border-top:1px solid var(--line)}
+h2{font-size:clamp(48px,6.6vw,140px);margin:24px 0 4vw;line-height:1}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1vw}
+.grid button{position:relative;overflow:hidden;cursor:zoom-in;aspect-ratio:2/3}
+.grid button:nth-child(3){grid-column:span 2;aspect-ratio:auto}
+.grid img,#profile img{width:100%;height:100%;object-fit:cover;object-position:center 24%;display:block;transition:transform .7s}
+.grid img{position:absolute;inset:0}
+.grid button:hover img{transform:scale(1.04)}
+#work,footer{background:#421723;color:var(--paper)}
+#work :is(i,small),footer small{color:#e5c8ab}
+.client{border-top:1px solid #ffffff42;padding:2vw 0;font-size:clamp(32px,4vw,96px);letter-spacing:-.04em;line-height:1.1}
+#profile{display:grid;grid-template-columns:40% 1fr;align-items:center;gap:8vw}
+#profile p{line-height:1.65;max-width:48ch}
+dl{display:grid;grid-template-columns:1fr 1fr;column-gap:3vw;margin-top:3vw}
+dl div{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:18px 0;font-size:14px}
+dd{margin:0;color:var(--wine)}
+footer h2{font-size:6vw}
+footer a:hover{color:white}
+dialog{background:#171411;color:white;border:none;padding:0;width:100%;height:100dvh;max-width:none;max-height:none}
+dialog[open]{display:grid;place-items:center;grid-template-rows:52px 1fr 58px}
+dialog img{height:calc(100dvh - 110px);width:100%;object-fit:contain}
+dialog div{gap:32px}
+#close{justify-self:end;margin-right:14px}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:760px){
+header{height:64px;letter-spacing:.08em}
+.mark{font-size:29px}
+nav{gap:3vw}
+.book{gap:3px;border:none}
+.hero{display:flex;flex-direction:column}
+.stage{height:clamp(380px,60svh,125vw);order:-1}
+.intro{padding:28px var(--pad) 36px}
+h1{font-size:17vw;margin:19px 0}
+h1 i{display:inline;margin:0}
+.intro p{font-size:18px}
+.explore{margin-top:18px}
+section[id],footer{padding-block:54px}
+h2{margin:15px 0 28px}
+.grid{grid-template-columns:repeat(2,1fr);gap:8px}
+.grid button:nth-child(3){aspect-ratio:1.15}
+.client{padding:22px 0}
+.client small{letter-spacing:.08em}
+#profile{display:block}
+#profile img{margin-bottom:32px}
+dl div{font-size:12px}
+footer div{letter-spacing:.05em}
+footer h2{font-size:7.1vw}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+</style>
 </head>
-
-<body>
-  <main>
-    <section class="hero">
-      <p class="small">Commercial & Lifestyle Model</p>
-      <h1>Milan Güler</h1>
-      <p class="subtitle">Bern, Switzerland · Available for campaigns, commercials and shootings</p>
-    </section>
-
-    <section class="portfolio">
-      <h2>Portfolio</h2>
-
-      <div class="gallery">
-        {photos.map((photo) => (
-          <button class="photo" onclick={`openImage('${photo}')`}>
-            <img src={photo} alt="Milan Güler portfolio photo" />
-          </button>
-        ))}
-      </div>
-    </section>
-
-<section class="worked">
-  <p class="small">Worked together with</p>
-
-  <div class="brand-grid">
-    <div class="brand-card">
-      <span>01</span>
-      <img src="/MilanGuler/logos/Sephora.png" alt="Sephora logo" />
-      <p>Beauty Campaign</p>
-    </div>
-
-    <div class="brand-card">
-      <span>02</span>
-      <img src="/MilanGuler/logos/PkZ.png" alt="PKZ logo" />
-      <p>Fashion Campaign</p>
-    </div>
-
-    <div class="brand-card">
-      <span>03</span>
-      <img src="/MilanGuler/logos/Boss.png" alt="BOSS logo" />
-      <p>Fashion Campaign</p>
+<body id="top">
+<header>
+  <a class="mark" href="#top" aria-label="Milan Güler home">M<i>G</i></a>
+  <nav><a href="#portfolio">Portfolio</a><a href="#work">Work</a><a href="#profile">Profile</a></nav>
+  <a class="book" href="#contact">Bookings <b>↗</b></a>
+</header>
+<main>
+<section class="hero">
+  <div class="intro">
+    <small>Commercial &amp; lifestyle model</small>
+    <h1>Milan <i>Güler</i></h1>
+    <p>Bern, Switzerland</p>
+    <a class="explore" href="#portfolio">View portfolio <b>↓</b></a>
+  </div>
+  <div class="stage" aria-label="Featured photographs">
+    <button class="feature" aria-label="Enlarge current photograph">
+      {photos.map(([file,alt],i)=><img class:list={{active:i===0}} src={base+'/images/'+file} alt={'Milan Güler — '+alt} fetchpriority={i===0?'high':'low'} />)}
+    </button>
+    <div class="controls">
+      <span class="count">01</span><span class="track"><span></span></span>0{photos.length}
+      <button data-step="-1" aria-label="Previous photo">←</button>
+      <button id="play" aria-label="Pause slideshow">Ⅱ</button>
+      <button data-step="1" aria-label="Next photo">→</button>
     </div>
   </div>
 </section>
-
-    <section class="about">
-      <div class="about-text">
-        <p class="small">About</p>
-        <h2>Confidence, emotion and versatility in front of the camera.</h2>
-        <p>
-          Modeling is my way to express creativity, style and character. I enjoy working with different looks,
-          moods and expressions, especially in commercial, lifestyle, fashion and beauty campaigns.
-        </p>
-      </div>
-
-      <div class="measurements">
-        <h3>Measurements</h3>
-        <div class="grid">
-          {stats.map(([label, value]) => (
-            <div class="stat">
-              <span>{label}</span>
-              <strong>{value}</strong>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section class="contact">
-      <p class="small">Business Contact</p>
-      <h2>Bookings & inquiries</h2>
-
-      <div class="contact-list">
-        <a href="mailto:milan.guler@outlook.com">
-          <span>Email</span>
-          <strong>milan.guler@outlook.com</strong>
-        </a>
-
-        <a href="tel:+41789159600">
-          <span>Phone</span>
-          <strong>+41 78 915 96 00</strong>
-        </a>
-
-        <a href="https://www.instagram.com/itsmmilan/" target="_blank">
-          <span>Instagram</span>
-          <strong>@itsmmilan</strong>
-        </a>
-      </div>
-    </section>
-  </main>
-
-  <div id="modal" class="modal" onclick="closeImage()">
-    <img id="modalImage" alt="Large portfolio image" />
+<section id="portfolio">
+  <small>01 / Photographs</small><h2>Portfolio</h2>
+  <div class="grid">
+  {photos.map(([file,alt],i)=><button data-index={i} aria-label={'Enlarge '+alt}><img loading="lazy" alt={alt} src={base+'/images/'+file}/></button>)}
   </div>
-
-  <script is:inline>
-    function openImage(src) {
-      document.getElementById("modal").style.display = "flex";
-      document.getElementById("modalImage").src = src;
-    }
-
-    function closeImage() {
-      document.getElementById("modal").style.display = "none";
-    }
-  </script>
-
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      font-family: "Inter", Arial, sans-serif;
-      color: #17130f;
-      background: linear-gradient(135deg, #f7efe4, #e3cdb3);
-      overflow-x: hidden;
-    }
-
-    main {
-      width: 100%;
-      max-width: 1600px;
-      margin: 0 auto;
-      padding: 40px;
-    }
-
-    .hero {
-      min-height: 42vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .small {
-      text-transform: uppercase;
-      letter-spacing: 0.18em;
-      font-size: 13px;
-      font-weight: 600;
-      color: #7b6048;
-      margin: 0 0 16px;
-    }
-
-    h1 {
-      font-family: "Playfair Display", serif;
-      font-size: clamp(64px, 11vw, 140px);
-      line-height: 0.9;
-      letter-spacing: -4px;
-      margin: 0;
-    }
-
-    .subtitle {
-      max-width: 620px;
-      font-size: 20px;
-      line-height: 1.6;
-      color: #5d5146;
-      margin-top: 24px;
-    }
-
-    h2 {
-      font-family: "Playfair Display", serif;
-      font-size: clamp(38px, 5vw, 62px);
-      line-height: 1;
-      margin: 0 0 26px;
-    }
-
-    .portfolio {
-      margin-top: 20px;
-    }
-
-    .gallery {
-      display: flex;
-      gap: 22px;
-      overflow-x: auto;
-      overflow-y: hidden;
-      padding: 10px 0 32px;
-      scroll-snap-type: x mandatory;
-      cursor: grab;
-      width: 100%;
-    }
-
-    .gallery:active {
-      cursor: grabbing;
-    }
-
-    .photo {
-      flex: 0 0 auto;
-      border: none;
-      background: transparent;
-      padding: 0;
-      cursor: pointer;
-      scroll-snap-align: start;
-    }
-
-    .photo img {
-      height: 520px;
-      max-height: 65vh;
-      width: auto;
-      max-width: 380px;
-      object-fit: cover;
-      border-radius: 24px;
-      display: block;
-      box-shadow: 0 26px 60px rgba(57, 40, 23, 0.25);
-      transition: 0.25s ease;
-    }
-
-    .photo img:hover {
-      transform: translateY(-6px);
-    }
-
-    .worked {
-      margin-top: 60px;
-      padding: 34px;
-      border-radius: 30px;
-      background: rgba(255,255,255,0.42);
-      border: 1px solid rgba(0,0,0,0.08);
-    }
-
-.brand-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+</section>
+<section id="work">
+  <small>02 / Work</small><h2>Selected <i>clients</i></h2>
+  {clients.map(([brand,project])=><div class="client"><span>{brand}</span><small>{project}</small></div>)}
+</section>
+<section id="profile">
+  <img loading="lazy" src={base+'/images/Drittens.jpg'} alt="Milan Güler headshot"/>
+  <div><small>03 / Profile</small><h2>About <i>Milan</i></h2>
+  <p>I’m a commercial and lifestyle model based in Bern, Switzerland. I work across fashion, beauty and everyday lifestyle photography.</p>
+  <dl>{stats.map(([name,value])=><div><dt>{name}</dt><dd>{value}</dd></div>)}</dl></div>
+</section>
+</main>
+<footer id="contact">
+  <small>04 / Bookings &amp; inquiries</small>
+  <h2><a href="mailto:milan.guler@outlook.com">milan.guler@outlook.com ↗</a></h2>
+  <div><a href="tel:+41789159600">+41 78 915 96 00</a><a href="https://www.instagram.com/itsmmilan/">Instagram ↗</a><a href="#top">Top ↑</a></div>
+</footer>
+<dialog aria-label="Full size photograph">
+  <button id="close" aria-label="Close">×</button>
+  <img alt="" />
+  <div><button data-step="-1" aria-label="Previous photo">←</button><span class="count"></span><button data-step="1" aria-label="Next photo">→</button></div>
+</dialog>
+<script is:inline>
+const slides = [...document.querySelectorAll('.feature img')];
+const modal = document.querySelector('dialog');
+const full = modal.querySelector('img');
+const play = document.querySelector('#play');
+const stage = document.querySelector('.stage');
+let index = 0, timer, visible = true;
+let running = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+function schedule(){
+  clearInterval(timer);
+  play.textContent = running ? 'Ⅱ' : '▶';
+  play.setAttribute('aria-label', running ? 'Pause slideshow' : 'Play slideshow');
+  if(running && visible && !modal.open && !document.hidden)
+    timer = setInterval(()=>show(index+1), 5000);
 }
-
-.brand-card {
-  min-height: 190px;
-  padding: 26px;
-  border-radius: 24px;
-  background: linear-gradient(
-    135deg,
-    rgba(255,255,255,0.8),
-    rgba(255,255,255,0.28)
-  );
-  border: 1px solid rgba(0,0,0,0.08);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: 0.25s ease;
+function show(next){
+  index = (next+slides.length)%slides.length;
+  slides.forEach((img,i)=>{
+    img.classList.toggle('active', i===index);
+    img.setAttribute('aria-hidden',String(i!==index));
+  });
+  document.querySelectorAll('.count').forEach(el=>el.textContent=String(index+1).padStart(2,'0'));
+  document.querySelector('.track span').style.width = (index+1)*100/slides.length+'%';
+  if(modal.open){
+    full.src = slides[index].src;
+    full.alt = slides[index].alt;
+  }
 }
-
-.brand-card:hover {
-  transform: translateY(-8px);
+function openPhoto(i){
+  modal.showModal();
+  show(i);
+  schedule();
 }
-
-.brand-card span {
-  font-size: 13px;
-  color: #8a6f56;
-  letter-spacing: 0.16em;
+function move(step){show(index+step); schedule()}
+document.querySelector('.feature').onclick=()=>openPhoto(index);
+document.querySelectorAll('[data-index]').forEach(btn=>btn.onclick=()=>openPhoto(+btn.dataset.index));
+document.querySelectorAll('[data-step]').forEach(btn=>btn.onclick=()=>move(+btn.dataset.step));
+play.onclick=()=>{running=!running; schedule()};
+document.querySelector('#close').onclick=()=>modal.close();
+modal.onclose=schedule;
+document.addEventListener('visibilitychange',schedule);
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting; schedule()}).observe(stage);
+for(const area of [stage,modal]){
+  area.addEventListener('keydown',event=>{
+    if(event.key==='ArrowRight')move(1);
+    if(event.key==='ArrowLeft')move(-1);
+  });
+  let start;
+  area.addEventListener('touchstart',e=>{start=e.touches[0]}, {passive:true});
+  area.addEventListener('touchend',e=>{
+    if(!start)return;
+    const end=e.changedTouches[0], dx=end.clientX-start.clientX;
+    if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(end.clientY-start.clientY)){
+      if(e.cancelable)e.preventDefault();
+      move(dx<0?1:-1);
+    }
+    start=null;
+  });
 }
-
-.brand-card img {
-  max-width: 280px;
-  max-height: 90px;
-  object-fit: contain;
-  display: block;
-  margin: 20px 0;
-  filter: grayscale(100%);
-}
-
-.brand-card p {
-  margin: 0;
-  color: #6b5847;
-  font-size: 15px;
-}
-
-    .about {
-      margin-top: 80px;
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 54px;
-      align-items: start;
-    }
-
-    .about-text p {
-      font-size: 18px;
-      line-height: 1.8;
-      color: #5d5146;
-      max-width: 720px;
-    }
-
-    .measurements {
-      background: rgba(255,255,255,0.46);
-      border-radius: 30px;
-      padding: 32px;
-      border: 1px solid rgba(0,0,0,0.08);
-    }
-
-    .measurements h3 {
-      font-family: "Playfair Display", serif;
-      font-size: 36px;
-      margin: 0 0 24px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
-
-    .stat {
-      border-bottom: 1px solid rgba(0,0,0,0.15);
-      padding-bottom: 12px;
-    }
-
-    .stat span {
-      display: block;
-      color: #7b6048;
-      font-size: 13px;
-      margin-bottom: 6px;
-    }
-
-    .stat strong {
-      display: block;
-      font-size: 19px;
-    }
-
-    .contact {
-      margin-top: 80px;
-      margin-bottom: 30px;
-      padding: 42px;
-      border-radius: 34px;
-      background: #17130f;
-      color: #f7efe4;
-    }
-
-    .contact .small {
-      color: #cdb79f;
-    }
-
-    .contact-list {
-      display: grid;
-      gap: 14px;
-      margin-top: 28px;
-      max-width: 760px;
-    }
-
-    .contact-list a {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      color: #f7efe4;
-      text-decoration: none;
-      border: 1px solid rgba(255,255,255,0.18);
-      padding: 18px 20px;
-      border-radius: 18px;
-      background: rgba(255,255,255,0.04);
-    }
-
-    .contact-list span {
-      color: #cdb79f;
-      font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-    }
-
-    .contact-list strong {
-      font-size: 21px;
-      font-weight: 500;
-      word-break: break-word;
-    }
-
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.92);
-      align-items: center;
-      justify-content: center;
-      z-index: 999;
-      cursor: zoom-out;
-      padding: 20px;
-    }
-
-    .modal img {
-      max-width: 92vw;
-      max-height: 92vh;
-      border-radius: 18px;
-      object-fit: contain;
-    }
-
-    @media (max-width: 850px) {
-      main {
-        padding: 24px;
-      }
-
-      .hero {
-        min-height: 36vh;
-      }
-
-      h1 {
-        letter-spacing: -2px;
-      }
-
-      .subtitle {
-        font-size: 17px;
-      }
-
-      .photo img {
-        height: 420px;
-        max-width: 300px;
-      }
-
-      .worked {
-        padding: 26px;
-      }
-
-      .about {
-        grid-template-columns: 1fr;
-        gap: 30px;
-      }
-
-      .grid {
-        grid-template-columns: 1fr;
-      }
-
-      .contact {
-        padding: 28px;
-      }
-
-     .contact-list strong {
-  font-size: 18px;
-}
-
-.brand-grid {
-  grid-template-columns: 1fr;
-}
-}
-  </style>
+show(0);
+schedule();
+</script>
 </body>
 </html>
