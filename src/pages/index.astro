@@ -1,13 +1,13 @@
 ---
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const photos = [
-  ['Viertens.PNG','Brown suede jacket against a warm studio backdrop'],
-  ['Zweitens.PNG','Monochrome portrait in an open shirt'],
-  ['Sieben.jpg','Seated portrait in a grey knit'],
-  ['Erstes.PNG','Full-length studio portrait in denim'],
-  ['Sechs.PNG','Black and white portrait in a white tee'],
-  ['Funf.PNG','Grey jacket and tie'],
-  ['Drittens.jpg','Close-up in a black tank top'],
+  ['portrait.webp','Black and white studio portrait in a white T-shirt'],
+  ['denim.webp','Full-length studio portrait in light denim'],
+  ['tram.webp','Looking out of the tram at night'],
+  ['shirt.webp','Monochrome portrait in a striped shirt'],
+  ['knit.webp','Smiling mirror portrait in a cream sweater'],
+  ['night.webp','Portrait in warm evening light'],
+  ['headshot.webp','Front-facing studio headshot'],
 ];
 const clients = [['New Balance','Model'],['Sephora','Beauty campaign'],['PKZ','Fashion campaign'],['BOSS','Fashion campaign']];
 const stats = [
@@ -28,7 +28,7 @@ const stats = [
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Milan Güler — Commercial & Lifestyle Model, Bern</title>
 <meta name="description" content="Milan Güler, commercial and lifestyle model based in Bern, Switzerland. Explore portraits, selected clients, measurements and booking details." />
-<meta property="og:image" content={new URL(base+'/images/'+photos[0][0], Astro.site).href} />
+<meta property="og:image" content={new URL(base+'/portfolio/'+photos[0][0], Astro.site).href} />
 <style is:global>
 *{box-sizing:border-box}
 :root{--paper:#f6f3eb;--ink:#291f1b;--wine:#661f30;--line:#291f1b35;--pad:6vw;scroll-behavior:smooth}
@@ -111,6 +111,12 @@ footer div{letter-spacing:.05em}
 footer h2{font-size:7.1vw}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+
+.feature img:nth-child(3),.grid [data-index="2"] img{object-position:55% 47%}
+.feature img:nth-child(6),.grid [data-index="5"] img{object-position:56% 66%}
+.feature img:nth-child(2){object-position:50% 13%}
+#profile img{aspect-ratio:4/5;height:auto}
+@media(min-width:761px){.hero{min-height:clamp(620px,calc(100svh - 84px),73vw);height:max(52vw,620px, min(calc(100svh - 84px),73vw))}}
 </style>
 </head>
 <body id="top">
@@ -129,7 +135,7 @@ footer h2{font-size:7.1vw}
   </div>
   <div class="stage" aria-label="Featured photographs">
     <button class="feature" aria-label="Enlarge current photograph">
-      {photos.map(([file,alt],i)=><img class:list={{active:i===0}} src={base+'/images/'+file} alt={'Milan Güler — '+alt} fetchpriority={i===0?'high':'low'} />)}
+      {photos.map(([file,alt],i)=><img class:list={{active:i===0}} src={base+'/portfolio/'+file} alt={'Milan Güler — '+alt} fetchpriority={i===0?'high':'low'} />)}
     </button>
     <div class="controls">
       <span class="count">01</span><span class="track"><span></span></span>0{photos.length}
@@ -142,7 +148,7 @@ footer h2{font-size:7.1vw}
 <section id="portfolio">
   <small>01 / Photographs</small><h2>Portfolio</h2>
   <div class="grid">
-  {photos.map(([file,alt],i)=><button data-index={i} aria-label={'Enlarge '+alt}><img loading="lazy" alt={alt} src={base+'/images/'+file}/></button>)}
+  {photos.map(([file,alt],i)=><button data-index={i} aria-label={'Enlarge '+alt}><img loading="lazy" alt={alt} src={base+'/portfolio/'+file}/></button>)}
   </div>
 </section>
 <section id="work">
@@ -150,7 +156,7 @@ footer h2{font-size:7.1vw}
   {clients.map(([brand,project])=><div class="client"><span>{brand}</span><small>{project}</small></div>)}
 </section>
 <section id="profile">
-  <img loading="lazy" src={base+'/images/Drittens.jpg'} alt="Milan Güler headshot"/>
+  <img loading="lazy" src={base+'/portfolio/headshot.webp'} alt="Milan Güler headshot"/>
   <div><small>03 / Profile</small><h2>About <i>Milan</i></h2>
   <p>I’m a commercial and lifestyle model based in Bern, Switzerland. I work across fashion, beauty and everyday lifestyle photography.</p>
   <dl>{stats.map(([name,value])=><div><dt>{name}</dt><dd>{value}</dd></div>)}</dl></div>
